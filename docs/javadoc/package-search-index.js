@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"ru.spbgut.expenses"},{"l":"ru.spbgut.expenses.export"},{"l":"ru.spbgut.expenses.gui"},{"l":"ru.spbgut.expenses.model"},{"l":"ru.spbgut.expenses.service"},{"l":"ru.spbgut.expenses.storage"}];updateSearchResults();
