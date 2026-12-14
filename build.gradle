@@ -46,6 +46,8 @@ test {
 javadoc {
     options.encoding = 'UTF-8'
     options.addStringOption('Xdoclint:none', '-quiet')
+    // в документацию попадают и закрытые (private) методы
+    options.addBooleanOption('private', true)
 }
 
 shadowJar {

@@ -13,6 +13,7 @@ import ru.spbgut.expenses.model.Expense;
 
 import java.io.IOException;
 import java.io.OutputStream;
+import java.math.BigDecimal;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.format.DateTimeFormatter;
@@ -84,7 +85,7 @@ public class ExcelExporter {
             Row row = sheet.createRow(index++);
             row.createCell(0).setCellValue(e.getDate().format(DATE_FORMAT));
             row.createCell(1).setCellValue(e.getCategory().getTitle());
-            row.createCell(2).setCellValue(e.getAmount());
+            row.createCell(2).setCellValue(e.getAmount().doubleValue());
         }
         return index;
     }
@@ -94,11 +95,11 @@ public class ExcelExporter {
      */
     private void writeTotal(Sheet sheet, List<Expense> expenses, int rowIndex, CellStyle style) {
         // считаем итог для последней строки
-        double total = expenses.stream().mapToDouble(Expense::getAmount).sum();
+        BigDecimal total = expenses.stream().map(Expense::getAmount).reduce(BigDecimal.ZERO, BigDecimal::add);
         Row row = sheet.createRow(rowIndex);
         row.createCell(1).setCellValue("Итого");
         row.getCell(1).setCellStyle(style);
-        row.createCell(2).setCellValue(Math.round(total * 100) / 100.0);
+        row.createCell(2).setCellValue(total.doubleValue());
         row.getCell(2).setCellStyle(style);
     }
 }

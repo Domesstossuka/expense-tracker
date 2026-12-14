@@ -22,6 +22,7 @@ import ru.spbgut.expenses.storage.ExpenseStorage;
 
 import java.io.File;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -40,8 +41,8 @@ public class MainController {
 
     private final ExpenseService service = new ExpenseService(new ExpenseStorage(Path.of("data", "expenses.csv")));
     private final ExcelExporter exporter = new ExcelExporter();
-    private Map<Category, Double> sums;
-    private double total;
+    private Map<Category, BigDecimal> sums;
+    private BigDecimal total = BigDecimal.ZERO;
 
     @FXML private TextField amountField;
     @FXML private ComboBox<Category> categoryBox;
@@ -161,7 +162,7 @@ public class MainController {
         totalLabel.setText("Всего потрачено: " + money(total));
         List<Category> sorted = new ArrayList<>(sums.keySet());
         // категории с большими тратами показываем сверху
-        sorted.sort((a, b) -> Double.compare(sums.get(b), sums.get(a)));
+        sorted.sort((a, b) -> sums.get(b).compareTo(sums.get(a)));
         statsTable.setItems(FXCollections.observableArrayList(sorted));
         fillPieChart(sorted);
         showSelectedCategory();
@@ -175,8 +176,8 @@ public class MainController {
     private void fillPieChart(List<Category> categories) {
         pieChart.getData().clear();
         for (Category c : categories) {
-            if (sums.get(c) > 0) {
-                pieChart.getData().add(new PieChart.Data(c.getTitle(), sums.get(c)));
+            if (sums.get(c).signum() > 0) {
+                pieChart.getData().add(new PieChart.Data(c.getTitle(), sums.get(c).doubleValue()));
             }
         }
     }
@@ -231,7 +232,7 @@ public class MainController {
      * @param value сумма
      * @return сумма в виде строки с рублём
      */
-    private String money(double value) {
+    private String money(BigDecimal value) {
         return String.format("%.2f ₽", value);
     }
 

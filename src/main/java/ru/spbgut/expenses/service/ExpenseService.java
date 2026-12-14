@@ -7,6 +7,8 @@ import ru.spbgut.expenses.model.Expense;
 import ru.spbgut.expenses.storage.ExpenseStorage;
 
 import java.io.IOException;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -17,11 +19,12 @@ import java.util.stream.Collectors;
 
 /**
  * Главный класс с логикой: добавляем траты, фильтруем их и считаем статистику.
+ * Деньги считаем в BigDecimal, чтобы не копились ошибки округления.
  */
 public class ExpenseService {
 
     private static final Logger log = LogManager.getLogger(ExpenseService.class);
-    private static final double MAX_AMOUNT = 1_000_000_000;
+    private static final BigDecimal HUNDRED = new BigDecimal("100");
 
     private final ExpenseStorage storage;
     private final List<Expense> expenses = new ArrayList<>();
@@ -41,30 +44,31 @@ public class ExpenseService {
     }
 
     /**
-     * Превращает то, что ввели в поле, в число. Подходит и точка, и запятая.
+     * Превращает то, что ввели в поле, в сумму. Подходит и точка, и запятая.
      *
      * @param text что ввёл пользователь
      * @return сумма, округлённая до копеек
      * @throws IllegalArgumentException если ввели что-то не то
      */
-    public static double parseAmount(String text) {
+    public static BigDecimal parseAmount(String text) {
         if (text == null || text.isBlank()) {
             throw new IllegalArgumentException("Введите сумму");
         }
         // запятую меняем на точку, пробелы убираем
         String s = text.trim().replace(" ", "").replace(',', '.');
-        // только цифры и одна точка, иначе Double пропустит всякое вроде 5d или 0x10
+        // только цифры и одна точка, иначе пропустится всякое вроде 5d или 0x10
         if (!s.matches("-?\\d+(\\.\\d+)?")) {
             throw new IllegalArgumentException("Сумма должна быть числом");
         }
-        double amount = Double.parseDouble(s);
-        if (amount >= MAX_AMOUNT) {
-            throw new IllegalArgumentException("Слишком большая сумма");
-        }
-        amount = round(amount);
-        // проверяем уже округлённую сумму, иначе 0.0001 превратится в 0.00
-        if (amount <= 0) {
+        // сначала округляем до копеек, и только потом проверяем границы:
+        // так 0.0001 превратится в 0.00 и будет отклонена, а 999999999.999 станет 1000000000.00
+        // и тоже будет отклонена (раньше такая трата сохранялась, а после перезапуска пропадала)
+        BigDecimal amount = new BigDecimal(s).setScale(2, RoundingMode.HALF_UP);
+        if (amount.signum() <= 0) {
             throw new IllegalArgumentException("Сумма должна быть больше нуля");
+        }
+        if (!Expense.isValidAmount(amount)) {
+            throw new IllegalArgumentException("Слишком большая сумма");
         }
         return amount;
     }
@@ -123,26 +127,29 @@ public class ExpenseService {
      * Считает, сколько всего потрачено.
      *
      * @param list список трат
-     * @return общая сумма
+     * @return общая сумма (с двумя знаками после запятой)
      */
-    public double total(List<Expense> list) {
-        return round(list.stream().mapToDouble(Expense::getAmount).sum());
+    public BigDecimal total(List<Expense> list) {
+        return list.stream()
+                .map(Expense::getAmount)
+                .reduce(BigDecimal.ZERO, BigDecimal::add)
+                .setScale(2, RoundingMode.HALF_UP);
     }
 
     /**
-     * Считает сумму по каждой категории. Если трат в категории нет, будет 0.
+     * Считает сумму по каждой категории. Если трат в категории нет, будет 0.00.
      *
      * @param list список трат
      * @return сумма для каждой категории
      */
-    public Map<Category, Double> totalsByCategory(List<Expense> list) {
-        Map<Category, Double> result = new HashMap<>();
+    public Map<Category, BigDecimal> totalsByCategory(List<Expense> list) {
+        Map<Category, BigDecimal> result = new HashMap<>();
         for (Category c : Category.values()) {
-            double sum = list.stream()
+            BigDecimal sum = list.stream()
                     .filter(e -> e.getCategory() == c)
-                    .mapToDouble(Expense::getAmount)
-                    .sum();
-            result.put(c, round(sum));
+                    .map(Expense::getAmount)
+                    .reduce(BigDecimal.ZERO, BigDecimal::add);
+            result.put(c, sum.setScale(2, RoundingMode.HALF_UP));
         }
         return result;
     }
@@ -152,23 +159,13 @@ public class ExpenseService {
      *
      * @param part  часть
      * @param total вся сумма
-     * @return процент (если вся сумма равна 0, то 0)
+     * @return процент с двумя знаками (если вся сумма равна 0, то 0.00)
      */
-    public double percent(double part, double total) {
+    public BigDecimal percent(BigDecimal part, BigDecimal total) {
         // чтобы не делить на ноль
-        if (total == 0) {
-            return 0;
+        if (total.signum() == 0) {
+            return BigDecimal.ZERO.setScale(2);
         }
-        return round(part / total * 100);
-    }
-
-    /**
-     * Округляет до копеек.
-     *
-     * @param value число
-     * @return число с двумя знаками после запятой
-     */
-    private static double round(double value) {
-        return Math.round(value * 100) / 100.0;
+        return part.multiply(HUNDRED).divide(total, 2, RoundingMode.HALF_UP);
     }
 }

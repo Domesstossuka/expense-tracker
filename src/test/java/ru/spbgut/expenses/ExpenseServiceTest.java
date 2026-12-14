@@ -9,6 +9,7 @@ import ru.spbgut.expenses.service.ExpenseService;
 import ru.spbgut.expenses.storage.ExpenseStorage;
 
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDate;
@@ -41,9 +42,10 @@ class ExpenseServiceTest {
 
     @Test
     void testParseAmount() {
-        assertEquals(12.5, ExpenseService.parseAmount("12,5"));
-        assertEquals(12.5, ExpenseService.parseAmount(" 12.5 "));
-        assertEquals(1000, ExpenseService.parseAmount("1 000"));
+        assertEquals(new BigDecimal("12.50"), ExpenseService.parseAmount("12,5"));
+        assertEquals(new BigDecimal("12.50"), ExpenseService.parseAmount(" 12.5 "));
+        assertEquals(new BigDecimal("1000.00"), ExpenseService.parseAmount("1 000"));
+        assertEquals(new BigDecimal("0.01"), ExpenseService.parseAmount("0.005"));
     }
 
     @Test
@@ -53,6 +55,23 @@ class ExpenseServiceTest {
             assertThrows(IllegalArgumentException.class, () -> ExpenseService.parseAmount(s), "сумма: " + s);
         }
         assertThrows(IllegalArgumentException.class, () -> ExpenseService.parseAmount(null));
+    }
+
+    @Test
+    void testMaxAmount() {
+        assertEquals(new BigDecimal("999999999.99"), ExpenseService.parseAmount("999999999.99"));
+        // эти суммы после округления доходят до границы, поэтому должны отклоняться
+        assertThrows(IllegalArgumentException.class, () -> ExpenseService.parseAmount("1000000000"));
+        assertThrows(IllegalArgumentException.class, () -> ExpenseService.parseAmount("999999999.995"));
+        assertThrows(IllegalArgumentException.class, () -> ExpenseService.parseAmount("999999999.999"));
+    }
+
+    @Test
+    void testMaxAmountIsSavedAndLoaded() throws IOException {
+        // самая большая допустимая трата не должна пропадать после перезапуска
+        service.add("999999999.99", Category.GIFTS, DAY1);
+        ExpenseService other = new ExpenseService(new ExpenseStorage(tempDir.resolve("e.csv")));
+        assertEquals(4, other.getAll().size());
     }
 
     @Test
@@ -72,17 +91,17 @@ class ExpenseServiceTest {
     @Test
     void testTotals() {
         List<Expense> all = service.getAll();
-        Map<Category, Double> sums = service.totalsByCategory(all);
+        Map<Category, BigDecimal> sums = service.totalsByCategory(all);
         assertEquals(10, sums.size());
-        assertEquals(400.5, sums.get(Category.FOOD));
-        assertEquals(0.0, sums.get(Category.GIFTS));
-        assertEquals(500.5, service.total(all));
+        assertEquals(new BigDecimal("400.50"), sums.get(Category.FOOD));
+        assertEquals(new BigDecimal("0.00"), sums.get(Category.GIFTS));
+        assertEquals(new BigDecimal("500.50"), service.total(all));
     }
 
     @Test
     void testPercent() {
-        assertEquals(19.98, service.percent(100, 500.5));
-        assertEquals(0, service.percent(10, 0));
+        assertEquals(new BigDecimal("19.98"), service.percent(new BigDecimal("100"), new BigDecimal("500.50")));
+        assertEquals(new BigDecimal("0.00"), service.percent(BigDecimal.TEN, BigDecimal.ZERO));
     }
 
     @Test
@@ -99,10 +118,12 @@ class ExpenseServiceTest {
                 "2026-11-01;FOOD;NaN",
                 "2026-11-01;FOOD;-500",
                 "2026-11-01;FOOD;0",
+                "2026-11-01;FOOD;1000000000",
                 "2026-11-01;NOPE;10",
                 "2026-11-01;GIFTS;25.5"));
         ExpenseService other = new ExpenseService(new ExpenseStorage(file));
         assertEquals(1, other.getAll().size());
         assertEquals(Category.GIFTS, other.getAll().get(0).getCategory());
+        assertEquals(new BigDecimal("25.50"), other.getAll().get(0).getAmount());
     }
 }

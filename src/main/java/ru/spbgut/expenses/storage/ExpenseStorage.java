@@ -6,6 +6,8 @@ import ru.spbgut.expenses.model.Category;
 import ru.spbgut.expenses.model.Expense;
 
 import java.io.IOException;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -67,7 +69,7 @@ public class ExpenseStorage {
         if (folder != null) {
             Files.createDirectories(folder);
         }
-        String line = expense.getDate() + ";" + expense.getCategory().name() + ";" + expense.getAmount();
+        String line = expense.getDate() + ";" + expense.getCategory().name() + ";" + expense.getAmount().toPlainString();
         Files.writeString(file, line + System.lineSeparator(), StandardCharsets.UTF_8,
                 StandardOpenOption.CREATE, StandardOpenOption.APPEND);
     }
@@ -80,11 +82,12 @@ public class ExpenseStorage {
      */
     private Expense parseLine(String line) {
         try {
-            // строка выглядит так: 2026-12-01;FOOD;350.0
+            // строка выглядит так: 2026-12-01;FOOD;350.00
             String[] parts = line.split(";");
-            double amount = Double.parseDouble(parts[2]);
+            // сумму округляем так же, как при вводе, и проверяем той же проверкой
+            BigDecimal amount = new BigDecimal(parts[2].trim()).setScale(2, RoundingMode.HALF_UP);
             // в файл могли руками дописать что угодно, поэтому сумму тоже проверяем
-            if (!(amount > 0 && amount < 1_000_000_000)) {
+            if (!Expense.isValidAmount(amount)) {
                 log.warn("Пропущена трата с неправильной суммой: {}", line);
                 return null;
             }

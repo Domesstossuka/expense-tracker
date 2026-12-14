@@ -38,7 +38,7 @@ loadScripts(document, 'script');</script>
 <p>Summary:</p>
 <ul>
 <li>Nested</li>
-<li>Field</li>
+<li><a href="#field-summary">Field</a></li>
 <li><a href="#constructor-summary">Constr</a></li>
 <li><a href="#method-summary">Method</a></li>
 </ul>
@@ -46,7 +46,7 @@ loadScripts(document, 'script');</script>
 <li>
 <p>Detail:</p>
 <ul>
-<li>Field</li>
+<li><a href="#field-detail">Field</a></li>
 <li><a href="#constructor-detail">Constr</a></li>
 <li><a href="#method-detail">Method</a></li>
 </ul>
@@ -58,13 +58,13 @@ loadScripts(document, 'script');</script>
 <ul class="sub-nav-list">
 <li>Summary:&nbsp;</li>
 <li>Nested&nbsp;|&nbsp;</li>
-<li>Field&nbsp;|&nbsp;</li>
+<li><a href="#field-summary">Field</a>&nbsp;|&nbsp;</li>
 <li><a href="#constructor-summary">Constr</a>&nbsp;|&nbsp;</li>
 <li><a href="#method-summary">Method</a></li>
 </ul>
 <ul class="sub-nav-list">
 <li>Detail:&nbsp;</li>
-<li>Field&nbsp;|&nbsp;</li>
+<li><a href="#field-detail">Field</a>&nbsp;|&nbsp;</li>
 <li><a href="#constructor-detail">Constr</a>&nbsp;|&nbsp;</li>
 <li><a href="#method-detail">Method</a></li>
 </ul>
@@ -95,6 +95,24 @@ loadScripts(document, 'script');</script>
 </section>
 <section class="summary">
 <ul class="summary-list">
+<!-- =========== FIELD SUMMARY =========== -->
+<li>
+<section class="field-summary" id="field-summary">
+<h2>Field Summary</h2>
+<div class="caption"><span>Fields</span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Field</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>private static final <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/format/DateTimeFormatter.html" title="class or interface in java.time.format" class="external-link">DateTimeFormatter</a></code></div>
+<div class="col-second even-row-color"><code><a href="#DATE_FORMAT" class="member-name-link">DATE_FORMAT</a></code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>private static final org.apache.logging.log4j.Logger</code></div>
+<div class="col-second odd-row-color"><code><a href="#log" class="member-name-link">log</a></code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
+</div>
+</section>
+</li>
 <!-- ======== CONSTRUCTOR SUMMARY ======== -->
 <li>
 <section class="constructor-summary" id="constructor-summary">
@@ -119,12 +137,37 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#export(java.util.List,java.nio.file.Path,java.lang.String)" class="member-name-link">export</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../model/Expense.html" title="class in ru.spbgut.expenses.model">Expense</a>&gt;&nbsp;expenses,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private org.apache.poi.ss.usermodel.CellStyle</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#createBoldStyle(org.apache.poi.ss.usermodel.Workbook)" class="member-name-link">createBoldStyle</a><wbr>(org.apache.poi.ss.usermodel.Workbook&nbsp;workbook)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Стиль для жирного шрифта.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#export(java.util.List,java.nio.file.Path,java.lang.String)" class="member-name-link">export</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../model/Expense.html" title="class in ru.spbgut.expenses.model">Expense</a>&gt;&nbsp;expenses,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;file,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;sheetName)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Делает файл .xlsx: сверху заголовки, дальше сами траты, а в конце строка "Итого".</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeHeader(org.apache.poi.ss.usermodel.Sheet,org.apache.poi.ss.usermodel.CellStyle)" class="member-name-link">writeHeader</a><wbr>(org.apache.poi.ss.usermodel.Sheet&nbsp;sheet,
+ org.apache.poi.ss.usermodel.CellStyle&nbsp;style)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Пишет первую строку с заголовками столбцов.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeRows(org.apache.poi.ss.usermodel.Sheet,java.util.List)" class="member-name-link">writeRows</a><wbr>(org.apache.poi.ss.usermodel.Sheet&nbsp;sheet,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../model/Expense.html" title="class in ru.spbgut.expenses.model">Expense</a>&gt;&nbsp;expenses)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Пишет строки с тратами.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeTotal(org.apache.poi.ss.usermodel.Sheet,java.util.List,int,org.apache.poi.ss.usermodel.CellStyle)" class="member-name-link">writeTotal</a><wbr>(org.apache.poi.ss.usermodel.Sheet&nbsp;sheet,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../model/Expense.html" title="class in ru.spbgut.expenses.model">Expense</a>&gt;&nbsp;expenses,
+ int&nbsp;rowIndex,
+ org.apache.poi.ss.usermodel.CellStyle&nbsp;style)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Пишет последнюю строку с итогом.</div>
 </div>
 </div>
 </div>
@@ -138,6 +181,26 @@ loadScripts(document, 'script');</script>
 </section>
 <section class="details">
 <ul class="details-list">
+<!-- ============ FIELD DETAIL =========== -->
+<li>
+<section class="field-details" id="field-detail">
+<h2>Field Details</h2>
+<ul class="member-list">
+<li>
+<section class="detail" id="log">
+<h3>log</h3>
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type">org.apache.logging.log4j.Logger</span>&nbsp;<span class="element-name">log</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="DATE_FORMAT">
+<h3>DATE_FORMAT</h3>
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/format/DateTimeFormatter.html" title="class or interface in java.time.format" class="external-link">DateTimeFormatter</a></span>&nbsp;<span class="element-name">DATE_FORMAT</span></div>
+</section>
+</li>
+</ul>
+</section>
+</li>
 <!-- ========= CONSTRUCTOR DETAIL ======== -->
 <li>
 <section class="constructor-details" id="constructor-detail">
@@ -173,6 +236,43 @@ loadScripts(document, 'script');</script>
 <dt>Throws:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code> - если файл не получилось записать</dd>
 </dl>
+</section>
+</li>
+<li>
+<section class="detail" id="createBoldStyle(org.apache.poi.ss.usermodel.Workbook)">
+<h3>createBoldStyle</h3>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">org.apache.poi.ss.usermodel.CellStyle</span>&nbsp;<span class="element-name">createBoldStyle</span><wbr><span class="parameters">(org.apache.poi.ss.usermodel.Workbook&nbsp;workbook)</span></div>
+<div class="block">Стиль для жирного шрифта.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="writeHeader(org.apache.poi.ss.usermodel.Sheet,org.apache.poi.ss.usermodel.CellStyle)">
+<h3>writeHeader</h3>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">writeHeader</span><wbr><span class="parameters">(org.apache.poi.ss.usermodel.Sheet&nbsp;sheet,
+ org.apache.poi.ss.usermodel.CellStyle&nbsp;style)</span></div>
+<div class="block">Пишет первую строку с заголовками столбцов.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="writeRows(org.apache.poi.ss.usermodel.Sheet,java.util.List)">
+<h3>writeRows</h3>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">writeRows</span><wbr><span class="parameters">(org.apache.poi.ss.usermodel.Sheet&nbsp;sheet,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../model/Expense.html" title="class in ru.spbgut.expenses.model">Expense</a>&gt;&nbsp;expenses)</span></div>
+<div class="block">Пишет строки с тратами.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>номер следующей свободной строки</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="writeTotal(org.apache.poi.ss.usermodel.Sheet,java.util.List,int,org.apache.poi.ss.usermodel.CellStyle)">
+<h3>writeTotal</h3>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">writeTotal</span><wbr><span class="parameters">(org.apache.poi.ss.usermodel.Sheet&nbsp;sheet,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../model/Expense.html" title="class in ru.spbgut.expenses.model">Expense</a>&gt;&nbsp;expenses,
+ int&nbsp;rowIndex,
+ org.apache.poi.ss.usermodel.CellStyle&nbsp;style)</span></div>
+<div class="block">Пишет последнюю строку с итогом.</div>
 </section>
 </li>
 </ul>

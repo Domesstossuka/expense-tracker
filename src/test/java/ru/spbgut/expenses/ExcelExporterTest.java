@@ -10,6 +10,7 @@ import ru.spbgut.expenses.model.Category;
 import ru.spbgut.expenses.model.Expense;
 
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.List;
@@ -26,8 +27,8 @@ class ExcelExporterTest {
     Path tempDir;
 
     private final List<Expense> expenses = List.of(
-            new Expense(LocalDate.of(2026, 11, 1), Category.FOOD, 100),
-            new Expense(LocalDate.of(2026, 11, 2), Category.GIFTS, 50.5));
+            new Expense(LocalDate.of(2026, 11, 1), Category.FOOD, new BigDecimal("100.00")),
+            new Expense(LocalDate.of(2026, 11, 2), Category.GIFTS, new BigDecimal("50.50")));
 
     @Test
     void testExport() throws Exception {
