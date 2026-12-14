@@ -1,8 +1,4 @@
-// Дополнительный скрипт Gradle для сборки jar под другую операционную систему.
-// Положить в корень проекта (рядом с build.gradle) и запускать так:
-//   gradlew shadowJar -I cross-platform.init.gradle -PfxPlatform=linux
-// Варианты fxPlatform: win, linux, linux-aarch64, mac, mac-aarch64.
-// Готовый файл появится в build/libs с именем expense-tracker-1.0-<платформа>.jar
+
 allprojects {
     afterEvaluate { p ->
         if (p.hasProperty('fxPlatform') && p.plugins.hasPlugin('org.openjfx.javafxplugin')) {
